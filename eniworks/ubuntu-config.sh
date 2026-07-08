@@ -52,7 +52,11 @@ net.bridge.bridge-nf-call-ip6tables = 1
 net.bridge.bridge-nf-call-iptables = 1
 net.ipv4.ip_forward = 1
 EOF
+
 sysctl --system
+
+sed -i 's/^\(GRUB_CMDLINE_LINUX_DEFAULT="[^"]*\)"/\1 ipv6.disable=1"/' /etc/default/grub
+update-grub
 
 # Download Binaries
 echo "--------------------Download Binaries--------------------"
