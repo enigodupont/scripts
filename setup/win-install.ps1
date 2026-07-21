@@ -39,6 +39,7 @@ choco install -y obsidian
 choco install -y displayfusion
 choco install -y lghub
 choco install -y crystaldiskinfo
+choco install -y windirstat
 
 echo "Install apps from the windows store, look at your library and re-install what's needed."
 
@@ -48,7 +49,8 @@ echo "Install the following due to lack of choco support"
 
 echo "https://1password.com/downloads/windows/"
 
-echo "AVerMedia GC573 Live Gamer 4K: https://www.avermedia.com/support/download"
+# Replaced my Video Card with one that doesn't seem to need a download.
+#echo "AVerMedia GC573 Live Gamer 4K: https://www.avermedia.com/support/download"
 
 echo "https://winaerotweaker.com/"
 
