@@ -55,7 +55,7 @@ EOF
 
 sysctl --system
 
-sed -i 's/^\(GRUB_CMDLINE_LINUX_DEFAULT="[^"]*\)"/\1 ipv6.disable=1"/' /etc/default/grub
+#sed -i 's/^\(GRUB_CMDLINE_LINUX_DEFAULT="[^"]*\)"/\1 ipv6.disable=1"/' /etc/default/grub
 update-grub
 
 # Download Binaries

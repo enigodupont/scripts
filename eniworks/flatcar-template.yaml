@@ -30,7 +30,7 @@ storage:
       contents:
         inline: |
           set oem_id="vmware"
-          set linux_append="ipv6.disable=1"
+          #set linux_append="ipv6.disable=1"
 
   links:
     # set timezone
