@@ -60,11 +60,11 @@ update-grub
 
 # Download Binaries
 echo "--------------------Download Binaries--------------------"
-CNI_VERSION="v1.4.0"
-CRICTL_VERSION="v1.29.0"
-RELEASE_VERSION="v0.16.4"
 DOWNLOAD_DIR="/opt/bin"
-RELEASE="v1.28.5" #"$(curl -sSL https://dl.k8s.io/release/stable.txt)"
+CNI_VERSION="v1.10.0"
+RELEASE_VERSION="v0.16.4"
+CRICTL_VERSION="v1.37.0"
+RELEASE="v1.37.3"
 
 mkdir -p /opt/bin
 mkdir -p /opt/cni/bin
@@ -72,19 +72,24 @@ mkdir -p /etc/systemd/system/kubelet.service.d
 mkdir -p /etc/kubernetes/manifests
 mkdir -p /etc/containerd
 
-echo "--------------------Download CNI--------------------"
-curl -sSL "https://github.com/containernetworking/plugins/releases/download/${CNI_VERSION}/cni-plugins-linux-amd64-${CNI_VERSION}.tgz" | tar -C /opt/cni/bin -xz
-echo "--------------------Download crictl--------------------"
-curl -sSL "https://github.com/kubernetes-sigs/cri-tools/releases/download/${CRICTL_VERSION}/crictl-${CRICTL_VERSION}-linux-amd64.tar.gz" | tar -C $DOWNLOAD_DIR -xz
-echo "--------------------Download kubelet--------------------"
-curl -sSL "https://raw.githubusercontent.com/kubernetes/release/${RELEASE_VERSION}/cmd/krel/templates/latest/kubelet/kubelet.service" | sed "s:/usr/bin:${DOWNLOAD_DIR}:g" | tee /etc/systemd/system/kubelet.service
-echo "--------------------Download kubeadm--------------------"
-curl -sSL "https://raw.githubusercontent.com/kubernetes/release/${RELEASE_VERSION}/cmd/krel/templates/latest/kubeadm/10-kubeadm.conf" | sed "s:/usr/bin:${DOWNLOAD_DIR}:g" | tee /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
-echo "--------------------Download kube-release--------------------"
-curl -sSL --remote-name-all https://storage.googleapis.com/kubernetes-release/release/${RELEASE}/bin/linux/amd64/{kubeadm,kubelet,kubectl}
 
-chmod +x {kubeadm,kubelet,kubectl}
-mv {kubeadm,kubelet,kubectl} $DOWNLOAD_DIR/
+echo "--------------------Download CNI--------------------"
+curl -fsSL "https://github.com/containernetworking/plugins/releases/download/${CNI_VERSION}/cni-plugins-linux-amd64-${CNI_VERSION}.tgz" | tar -C /opt/cni/bin -xz
+
+echo "--------------------Download crictl--------------------"
+curl -fsSL "https://github.com/kubernetes-sigs/cri-tools/releases/download/${CRICTL_VERSION}/crictl-${CRICTL_VERSION}-linux-amd64.tar.gz" | tar -C "$DOWNLOAD_DIR" -xz
+
+echo "--------------------Download kubelet--------------------"
+curl -fsSL "https://raw.githubusercontent.com/kubernetes/release/${RELEASE_VERSION}/cmd/krel/templates/latest/kubelet/kubelet.service" | sed "s:/usr/bin:${DOWNLOAD_DIR}:g" | tee /etc/systemd/system/kubelet.service
+
+echo "--------------------Download kubeadm--------------------"
+curl -fsSL "https://raw.githubusercontent.com/kubernetes/release/${RELEASE_VERSION}/cmd/krel/templates/latest/kubeadm/10-kubeadm.conf" | sed "s:/usr/bin:${DOWNLOAD_DIR}:g" | tee /etc/systemd/system/kubelet.service.d/10-kubeadm.conf
+
+echo "--------------------Download kube-release--------------------"
+for component in kubeadm kubelet kubectl; do
+    curl -fsSL "https://dl.k8s.io/release/${RELEASE}/bin/linux/amd64/${component}" -o "${DOWNLOAD_DIR}/${component}"
+    chmod +x "${DOWNLOAD_DIR}/${component}"
+done
 
 # Link binaries
 cd /bin || exit
